@@ -221,6 +221,6 @@ restoreResultFromUrl();
 
 
 // Version label: the preview and production share the same app version.
-const appVersion = "v1.4.0";
+const appVersion = "v1.4.1";
 const appEnvironment = location.pathname.startsWith("/buncho-works-preview/") ? "PREVIEW" : "PRODUCTION";
 document.getElementById("app-version").textContent = `${appVersion} · ${appEnvironment}`;

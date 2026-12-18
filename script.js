@@ -153,3 +153,9 @@ async function fallbackCopy(text){
   }
 }
 renderStart();
+
+
+// Version label: the preview and production share the same app version.
+const appVersion = "v1.1.0";
+const appEnvironment = location.pathname.startsWith("/buncho-works-preview/") ? "PREVIEW" : "PRODUCTION";
+document.getElementById("app-version").textContent = `${appVersion} · ${appEnvironment}`;

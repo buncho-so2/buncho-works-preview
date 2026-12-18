@@ -115,6 +115,7 @@ function renderResult(){
       <button class="btn primary" id="retry">もう一度観察を受ける</button>
       <button class="btn" id="share-x">𝕏 でシェアする</button>
       <button class="btn" id="share">その他の方法でシェアする</button>
+      <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
       <p class="footer">BUNCHO RESEARCH INSTITUTE · EST. TODAY</p>
     </section>`;
   document.getElementById("retry").addEventListener("click",renderStart);
@@ -152,11 +153,17 @@ async function shareResult(){
     fallbackCopy(text);
   }
 }
+function showShareStatus(message){
+  const status = document.getElementById("share-status");
+  if(status) status.textContent = message;
+}
+
 async function fallbackCopy(text){
   try {
     await navigator.clipboard.writeText(text);
-    alert("結果の文章をコピーしました！");
+    showShareStatus("シェア用の文章をコピーしました！");
   } catch {
+    showShareStatus("自動コピーできませんでした。表示された文章を手動でコピーしてください。");
     window.prompt("この文章をコピーしてね",text);
   }
 }
@@ -209,6 +216,6 @@ restoreResultFromUrl();
 
 
 // Version label: the preview and production share the same app version.
-const appVersion = "v1.3.0";
+const appVersion = "v1.4.0";
 const appEnvironment = location.pathname.startsWith("/buncho-works-preview/") ? "PREVIEW" : "PRODUCTION";
 document.getElementById("app-version").textContent = `${appVersion} · ${appEnvironment}`;

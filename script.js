@@ -148,7 +148,12 @@ async function shareResult(){
   const text = buildShareText();
   const data = {title:"文鳥による人類観察報告書",text,url:buildResultUrl()};
   if(navigator.share){
-    try { await navigator.share(data); } catch(error) { if(error.name !== "AbortError") fallbackCopy(text); }
+    try {
+      await navigator.share(data);
+      showShareStatus("共有操作が完了しました！");
+    } catch(error) {
+      if(error.name !== "AbortError") fallbackCopy(text);
+    }
   } else {
     fallbackCopy(text);
   }

@@ -122,6 +122,14 @@ function renderResult(){
   document.getElementById("share").addEventListener("click",shareResult);
 }
 
+function buildResultUrl(){
+  const resultKey = answers.slice(0,3).join("");
+  const url = new URL(location.origin + location.pathname);
+  url.searchParams.set("result", resultKey);
+  url.searchParams.set("rank", answers[3]);
+  return url.toString();
+}
+
 function buildShareText(){
   const result = results[answers.slice(0,3).join("")];
   return `文鳥研究所による私の査定結果は「${result.name}」でした！評価ランクは「${rankData[answers[3]].rank}」。 #文鳥による人類観察報告書`;
@@ -131,13 +139,13 @@ function shareToX(){
   const text = buildShareText();
   const intentUrl = new URL("https://twitter.com/intent/tweet");
   intentUrl.searchParams.set("text", text);
-  intentUrl.searchParams.set("url", location.href);
+  intentUrl.searchParams.set("url", buildResultUrl());
   window.open(intentUrl.toString(), "_blank", "noopener,noreferrer");
 }
 
 async function shareResult(){
   const text = buildShareText();
-  const data = {title:"文鳥による人類観察報告書",text,url:location.href};
+  const data = {title:"文鳥による人類観察報告書",text,url:buildResultUrl()};
   if(navigator.share){
     try { await navigator.share(data); } catch(error) { if(error.name !== "AbortError") fallbackCopy(text); }
   } else {
@@ -152,10 +160,25 @@ async function fallbackCopy(text){
     window.prompt("この文章をコピーしてね",text);
   }
 }
-renderStart();
+function restoreResultFromUrl(){
+  const params = new URLSearchParams(location.search);
+  const resultKey = params.get("result");
+  const rankKey = params.get("rank");
+
+  // Basic guard: only restore a known result and a supported rank.
+  if(resultKey && Object.prototype.hasOwnProperty.call(results, resultKey) &&
+     (rankKey === "A" || rankKey === "B")){
+    answers = [...resultKey, rankKey];
+    renderResult();
+    return;
+  }
+  renderStart();
+}
+
+restoreResultFromUrl();
 
 
 // Version label: the preview and production share the same app version.
-const appVersion = "v1.1.0";
+const appVersion = "v1.2.0";
 const appEnvironment = location.pathname.startsWith("/buncho-works-preview/") ? "PREVIEW" : "PRODUCTION";
 document.getElementById("app-version").textContent = `${appVersion} · ${appEnvironment}`;

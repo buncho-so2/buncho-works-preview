@@ -160,25 +160,55 @@ async function fallbackCopy(text){
     window.prompt("この文章をコピーしてね",text);
   }
 }
+function renderInvalidLink(){
+  current = 0;
+  answers = [];
+  app.innerHTML = `
+    <section class="card">
+      <div class="eyebrow">BUNCHO RESEARCH INSTITUTE</div>
+      <div class="bird-wrap" aria-hidden="true"><span class="bird">(•ө•)</span><span class="spark one">✦</span><span class="spark two">✧</span></div>
+      <h1>報告書を確認できません</h1>
+      <p class="intro invalid-message">この報告書のURLは正しくないか、一部の情報が不足しているようです。<br>お手数ですが、最初から観察を受けてください。</p>
+      <button class="btn primary" id="restart">最初から観察する</button>
+      <p class="footer">BUNCHO RESEARCH INSTITUTE · URL CHECK</p>
+    </section>`;
+  document.getElementById("restart").addEventListener("click", renderStart);
+}
+
 function restoreResultFromUrl(){
   const params = new URLSearchParams(location.search);
-  const resultKey = params.get("result");
-  const rankKey = params.get("rank");
+  const resultValues = params.getAll("result");
+  const rankValues = params.getAll("rank");
 
-  // Basic guard: only restore a known result and a supported rank.
-  if(resultKey && Object.prototype.hasOwnProperty.call(results, resultKey) &&
-     (rankKey === "A" || rankKey === "B")){
-    answers = [...resultKey, rankKey];
-    renderResult();
+  // No result-related parameters: open the normal start screen.
+  if(resultValues.length === 0 && rankValues.length === 0){
+    renderStart();
     return;
   }
-  renderStart();
+
+  // Reject missing/duplicate parameters and values outside the supported set.
+  if(resultValues.length !== 1 || rankValues.length !== 1){
+    renderInvalidLink();
+    return;
+  }
+
+  const resultKey = resultValues[0];
+  const rankKey = rankValues[0];
+  if(!Object.prototype.hasOwnProperty.call(results, resultKey) ||
+     (rankKey !== "A" && rankKey !== "B")){
+    renderInvalidLink();
+    return;
+  }
+
+  // Only validated internal keys reach the result renderer; raw URL input is never rendered.
+  answers = [...resultKey, rankKey];
+  renderResult();
 }
 
 restoreResultFromUrl();
 
 
 // Version label: the preview and production share the same app version.
-const appVersion = "v1.2.0";
+const appVersion = "v1.3.0";
 const appEnvironment = location.pathname.startsWith("/buncho-works-preview/") ? "PREVIEW" : "PRODUCTION";
 document.getElementById("app-version").textContent = `${appVersion} · ${appEnvironment}`;

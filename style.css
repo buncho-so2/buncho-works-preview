@@ -65,3 +65,7 @@ h1 { margin:12px 0 8px; font-size:clamp(25px,7vw,34px); line-height:1.35; letter
 /* Application version */
 body { flex-direction:column; align-items:center; }
 .app-version { width:min(100%,520px); margin-top:14px; text-align:center; color:#a3948b; font-size:10px; letter-spacing:.08em; }
+
+
+/* Invalid or incomplete shared result URL */
+.invalid-message { margin-bottom:24px; }

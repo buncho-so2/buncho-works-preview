@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<title>文鳥による人類観察報告書｜OGPレイアウト確認</title>
+<style>
+@page { size: 1200px 630px; margin: 0; }
+:root {
+  --ink: #51443f;
+  --muted: #8b7b72;
+  --pink: #f4d8d6;
+  --pink-dark: #d99b9a;
+  --brown: #80665a;
+  --line: #eaded2;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1200px; height: 630px; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--ink);
+  background: #fff8ef;
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+.card {
+  width: 1120px;
+  height: 550px;
+  padding: 34px 62px 30px;
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  background: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--pink-dark);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+.rule {
+  width: 100%;
+  height: 1px;
+  flex: 0 0 1px;
+  margin: 14px 0 12px;
+  background: var(--line);
+}
+h1 {
+  margin: 0;
+  font-size: 54px;
+  line-height: 1.2;
+  letter-spacing: .035em;
+  font-weight: 850;
+}
+.mascot {
+  margin: 2px 0 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 176px;
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: .01em;
+}
+.tagline {
+  margin: 0;
+  color: var(--brown);
+  font-size: 34px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+.subline {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 22px;
+  letter-spacing: .035em;
+}
+.bottom {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer {
+  color: #a39287;
+  font-size: 17px;
+  letter-spacing: .04em;
+}
+.stamp {
+  padding: 7px 13px;
+  border: 2px solid #c98e8c;
+  border-radius: 7px;
+  color: #bd7777;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  transform: rotate(-3deg);
+}
+</style>
+</head>
+<body>
+<main class="card" aria-label="文鳥による人類観察報告書">
+  <p class="eyebrow">BUNCHO RESEARCH INSTITUTE</p>
+  <div class="rule" aria-hidden="true"></div>
+  <h1>文鳥による人類観察報告書</h1>
+  <div class="mascot" aria-label="文鳥の顔文字">(•ө•)</div>
+  <p class="tagline">あなたの「文鳥への適性」を査定します。</p>
+  <p class="subline">全4問。文鳥研究所独自の基準で、あなたを観察。</p>
+  <div class="bottom">
+    <span class="footer">CONFIDENTIAL? いえ、みんなで遊んでね。</span>
+    <span class="stamp">文鳥研究所・査定部</span>
+  </div>
+</main>
+</body>
+</html>

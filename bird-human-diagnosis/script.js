@@ -146,16 +146,18 @@ function shareToX(){
 
 async function shareResult(){
   const text = buildShareText();
-  const data = {title:"文鳥による人類観察報告書",text,url:buildResultUrl()};
+  const resultUrl = buildResultUrl();
+  const fallbackText = `${text}\n${resultUrl}`;
+  const data = {title:"文鳥による人類観察報告書",text,url:resultUrl};
   if(navigator.share){
     try {
       await navigator.share(data);
       showShareStatus("共有操作が完了しました！");
     } catch(error) {
-      if(error.name !== "AbortError") fallbackCopy(text);
+      if(error.name !== "AbortError") fallbackCopy(fallbackText);
     }
   } else {
-    fallbackCopy(text);
+    fallbackCopy(fallbackText);
   }
 }
 function showShareStatus(message){
